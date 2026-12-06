@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Perpustakaan UNU – Teknik Informatika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
+    <div><h1>Perpustakaan<span> UNU</span></h1><small>TEKNIK INFORMATIKA</small></div>
+  </div>
+  <div class="who" id="who" hidden>
+    <span id="email"></span>
+    <button class="out" id="btnOut">Keluar</button>
+  </div>
+</header>
+
+<!-- ========== HALAMAN LOGIN ========== -->
+<div class="authwrap" id="authView" hidden>
+  <div class="auth">
+    <h2 id="authTitle">Masuk ke <em>E-Library</em></h2>
+    <p class="sub" id="authSub">Gunakan akun Anda untuk meminjam buku.</p>
+    <div class="warn" id="cfgWarn" hidden>
+      Database belum terhubung. Isi <b>SUPABASE_URL</b> dan <b>SUPABASE_KEY</b> di bagian atas file script.js.
+    </div>
+    <form id="authForm">
+      <label class="field"><span>Email</span><input id="fEmail" type="email" required autocomplete="email"></label>
+      <label class="field"><span>Kata sandi</span><input id="fPass" type="password" required minlength="6" autocomplete="current-password"></label>
+      <button class="btn" id="authBtn" type="submit">Masuk</button>
+    </form>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <p class="switch"><span id="switchTxt">Belum punya akun?</span> <button type="button" id="switchBtn">Daftar</button></p>
+  </div>
+</div>
+
+<!-- ========== HALAMAN UTAMA ========== -->
+<main id="appView" hidden>
+  <section class="stats">
+    <div class="stat"><div><b id="sTotal">0</b><span>Judul buku</span></div><div class="ico" style="background:rgba(16,185,129,.15)">📚</div></div>
+    <div class="stat"><div><b id="sPinjam">0</b><span>Sedang saya pinjam</span></div><div class="ico" style="background:rgba(168,85,247,.18)">🎒</div></div>
+  </section>
+
+  <section class="panel" id="akunPanel">
+    <h2>Pinjaman <em>Saya</em></h2>
+    <p class="sub">Buku yang sedang Anda pinjam dengan akun ini.</p>
+    <ul class="loanlist" id="loanList"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Katalog <em>Akademik</em></h2>
+    <p class="sub">Jelajahi dan pinjam referensi jurusan secara digital.</p>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari buku, penulis, kategori..." autocomplete="off">
+    </label>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
